@@ -1,153 +1,98 @@
-# Student Performance Tracker - Python User Guide
+# 🎓 Student Performance Tracker
 
-This directory contains a **100% working, production-grade Python & Flask application** that allows teachers to register student names, record scores for different subjects, compute student GPA averages, and view advanced classroom statistics.
+A Python and Flask-based **Student Performance Tracker** that allows teachers or users to manage student records, assign subject grades, calculate performance statistics, and view student report cards through a web interface.
 
-The application contains two distinct interfaces:
-1. **Command Line Interface (CLI):** A menu-driven terminal tool featuring scanner inputs, robust data validation, and real-time outputs.
-2. **Web-Based Interface:** A modern, fully responsive web application powered by **Flask** with database persistence on **SQLite**.
+The project provides both a **Command-Line Interface (CLI)** and a **Web-Based Interface** using Flask and SQLite.
 
 ---
 
-## 📂 Project Directory Structure
+## 📌 Project Overview
 
-Your Python project consists of the following key files:
+The Student Performance Tracker is designed to simplify the process of maintaining and analyzing student academic records.
+
+The application allows users to:
+
+- Add new students
+- Store student names and roll numbers
+- Add and edit subject grades
+- Calculate student average scores
+- View subject-wise class statistics
+- Identify top-performing students
+- View individual student report cards
+- Store student information using SQLite
+- Export/backup student data
+- Access the system through a web browser
+- Manage student records through a command-line interface
+
+---
+
+## ✨ Features
+
+### 👨‍🎓 Student Management
+
+- Add new students
+- Store unique roll numbers
+- View registered students
+- Prevent duplicate student records
+- View individual student details
+
+### 📊 Performance Management
+
+- Add subject grades
+- Edit existing grades
+- Validate scores between 0 and 100
+- Calculate student average performance
+- Display subject-wise statistics
+- Identify top-performing students
+
+### 🌐 Web Application
+
+The Flask web interface provides:
+
+- Responsive student dashboard
+- Student registration
+- Grade assignment
+- Student report cards
+- Performance visualization
+- SQLite database integration
+
+### 💻 Command-Line Interface
+
+The project also includes a menu-driven CLI application for managing student records directly from the terminal.
+
+### 💾 Database
+
+The application uses **SQLite** for local data storage.
+
+---
+
+# 🛠️ Technologies Used
+
+| Technology | Purpose |
+|------------|---------|
+| Python | Core programming language |
+| Flask | Web application framework |
+| SQLite | Database |
+| HTML5 | Web page structure |
+| CSS3 | Web page styling |
+| Jinja2 | Flask template rendering |
+| Git | Version control |
+| GitHub | Source code hosting |
+
+---
+
+# 📂 Project Structure
+
 ```text
-student_tracker/
-├── student_records.db     # Automatically created SQLite database
-├── tracker.py             # Main OOP implementation & Console CLI Tool
-├── app.py                 # Flask Server & Route Controller
-├── requirements.txt       # Dependencies manifest for pip/deployment
-├── Procfile               # Heroku production deployment instructions
-└── templates/             # HTML Templates for the Flask Web Interface
-    ├── index.html         # Teacher Directory & Grade Assignment page
-    └── student_details.html # Individual student visual report card
-```
-
----
-
-## ⚡ Quick Start: Prerequisites & Local Setup
-
-### 1. Create a Virtual Environment (Recommended)
-Isolate your dependencies by running:
-```bash
-# On macOS / Linux
-python3 -m venv venv
-source venv/bin/activate
-
-# On Windows
-python -m venv venv
-venv\Scripts\activate
-```
-
-### 2. Install Dependencies
-Install all package requirements listed in `requirements.txt`:
-```bash
-pip install -r requirements.txt
-```
-
----
-
-## 🖥️ Running the Console Interface (`tracker.py`)
-
-Run the main command-line application:
-```bash
-python tracker.py
-```
-
-### CLI Terminal Menu Options
-Upon launching, you will see a console menu with the following choices:
-```text
-🎓  STUDENT PERFORMANCE TRACKER MENU  🎓
-=============================================
- 1. Add Student (Name & Roll Number)
- 2. Add / Edit Grades (Math, Science, etc.)
- 3. View Student Profile Details
- 4. Calculate Student Average Grade
- 5. View Subject Statistics (Class Avg & Topper)
- 6. Save Data Locally (Backup JSON)
- 7. Exit Tracker
-=============================================
-Enter your choice (1-7):
-```
-
-### Interaction Examples
-
-#### Option 1: Adding a Student
-- **Prompt:** `Enter Student Name:`
-- **Input:** `Alice Johnson`
-- **Prompt:** `Enter Unique Roll Number:`
-- **Input:** `S101`
-- **Output:** `✅ Student 'Alice Johnson' (Roll No: S101) added successfully.`
-- *Validation Check: Entering `S101` again will output: `❌ Error: A student with Roll Number 'S101' already exists.`*
-
-#### Option 2: Adding Grades
-- **Prompt:** `Enter Student Roll Number:`
-- **Input:** `S101`
-- **Prompt:** `Enter Subject (e.g., Math, Science, English):`
-- **Input:** `Math`
-- **Prompt:** `Enter Grade (0-100):`
-- **Input:** `94.5`
-- **Output:** `✅ Grade 94.5 assigned to Alice Johnson for subject 'Math'.`
-- *Validation Check: Entering a score of `-5` or `105` will output: `❌ Error: Grade must be between 0 and 100.`*
-
-#### Option 5: Viewing Subject Statistics
-- **Prompt:** `Enter Subject to analyze:`
-- **Input:** `Math`
-- **Output:**
-  ```text
-  📈 Statistics for 'Math':
-   - Class Average Grade: 87.25%
-   - Top Performing Student: Alice Johnson (Roll: S101) with score 94.5
-  ```
-
----
-
-## 🌐 Running the Web Application (`app.py`)
-
-Run the local web-based server:
-```bash
-python app.py
-```
-After executing, navigate to: **`http://localhost:5000`** in your browser.
-
-- Use the **Add Student Form** to insert new student entries.
-- Use the **Assign/Edit Grades Form** to record class scores.
-- Select **Report Card** next to any student inside the directory table to open an elegant, responsive visual dashboard showing customized score progress meters.
-- Click **Save & Export Backup** to generate a local JSON file backup and see a raw payload printout.
-
----
-
-## 🚀 Cloud Deployment Guide (Heroku)
-
-To make your web application live, follow these standard steps to deploy it on Heroku:
-
-### Step 1: Install Heroku CLI & Log In
-```bash
-heroku login
-```
-
-### Step 2: Initialize Git Repository
-In your project folder (`student_tracker/`), run:
-```bash
-git init
-git add .
-git commit -m "Initial commit of Student Performance Tracker"
-```
-
-### Step 3: Create Heroku Application
-```bash
-heroku create my-student-tracker-app
-```
-
-### Step 4: Deploy your Code
-Push your code using Git, which prompts Heroku to read your `requirements.txt` and execute the startup script inside the `Procfile`:
-```bash
-git push heroku main
-```
-
-### Step 5: Open Deployed Link
-Verify the live app:
-```bash
-heroku open
-```
-The application will be accessible globally, with your SQLite database storing records persistently inside the cloud container!
+Student_Perfomance_Tracker/
+│
+├── .gitignore
+├── README.md
+├── Procfile
+├── app.py
+├── tracker.py
+├── requirements.txt
+│
+└── templates/
+    ├── index.html
+    └── student_details.html
